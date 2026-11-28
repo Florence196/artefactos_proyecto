@@ -5,6 +5,7 @@ import org.example.artefactos_backend2.domain.entities.TipoObjeto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -12,5 +13,5 @@ import java.util.UUID;
 public interface RegistroBusquedaRepository extends JpaRepository<RegistroBusqueda, UUID> {
     List<RegistroBusqueda> findByTipoObjeto(TipoObjeto tipoObjeto);
 
-    RegistroBusqueda findTopByFechaHoraDesc();
+    RegistroBusqueda findTopByFechaHora(LocalDateTime fechaHora);
 }
