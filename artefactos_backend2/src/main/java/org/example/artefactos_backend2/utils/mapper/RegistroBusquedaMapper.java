@@ -1,6 +1,7 @@
 package org.example.artefactos_backend2.utils.mapper;
 
-import org.example.artefactos_backend2.domain.dto.request.RegistroBusquedaRequest;
+import org.example.artefactos_backend2.domain.dto.request.CreateRegistroBusquedaRequest;
+import org.example.artefactos_backend2.domain.dto.request.UpdateRegistroBusquedaRequest;
 import org.example.artefactos_backend2.domain.dto.response.RegistroBusquedaResponse;
 import org.example.artefactos_backend2.domain.entities.RegistroBusqueda;
 
@@ -16,10 +17,19 @@ public class RegistroBusquedaMapper {
                 .build();
     }
 
-    public static RegistroBusqueda toEntityCreate(RegistroBusquedaRequest registroBusquedaRequest, LocalDateTime fecha){
+    public static RegistroBusqueda toEntityCreate(CreateRegistroBusquedaRequest createRegistroBusquedaRequest, LocalDateTime fecha){
         return RegistroBusqueda.builder()
-                .encontrado(registroBusquedaRequest.getFound())
-                .tipoObjeto(registroBusquedaRequest.getObjectType())
+                .encontrado(createRegistroBusquedaRequest.getFound())
+                .tipoObjeto(createRegistroBusquedaRequest.getObjectType())
+                .fechaHora(fecha)
+                .build();
+    }
+
+    public static RegistroBusqueda toEntity(UpdateRegistroBusquedaRequest updateRegistroBusquedaRequest, LocalDateTime fecha){
+        return RegistroBusqueda.builder()
+                .idRegistro(updateRegistroBusquedaRequest.getIdRegistro())
+                .encontrado(updateRegistroBusquedaRequest.getFound())
+                .tipoObjeto(updateRegistroBusquedaRequest.getObjectType())
                 .fechaHora(fecha)
                 .build();
     }
