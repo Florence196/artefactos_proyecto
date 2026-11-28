@@ -10,7 +10,7 @@ import org.example.artefactos_backend2.domain.entities.TipoObjeto;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RegistroBusquedaRequest {
+public class CreateRegistroBusquedaRequest {
     private TipoObjeto objectType;
 
     @Builder.Default
