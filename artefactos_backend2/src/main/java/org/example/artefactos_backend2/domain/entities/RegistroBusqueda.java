@@ -2,6 +2,7 @@ package org.example.artefactos_backend2.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -10,6 +11,7 @@ import java.util.UUID;
 
 @Entity
 @Data
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class RegistroBusqueda {
@@ -24,6 +26,6 @@ public class RegistroBusqueda {
     @Column(nullable = false)
     private Boolean encontrado = false;
 
-    @Column(nullable = false)
+    @Column
     private LocalDateTime fechaHora;
 }
