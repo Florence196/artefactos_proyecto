@@ -19,7 +19,7 @@ public class RegistroBusquedaMapper {
 
     public static RegistroBusqueda toEntityCreate(CreateRegistroBusquedaRequest createRegistroBusquedaRequest, LocalDateTime fecha){
         return RegistroBusqueda.builder()
-                .encontrado(createRegistroBusquedaRequest.getFound())
+                .encontrado(false)
                 .tipoObjeto(createRegistroBusquedaRequest.getObjectType())
                 .fechaHora(fecha)
                 .build();

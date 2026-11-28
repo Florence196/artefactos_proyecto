@@ -32,22 +32,22 @@ public class RegistroBusquedaController {
                 .getResponse();
     }
 
-    @GetMapping(GET_ALL+BY_TIPO_OBJETO)
-    public ResponseEntity<GeneralResponse> getAllBusquedas(@PathVariable TipoObjeto tipoObjeto) {
+    @GetMapping(GET_ALL)
+    public ResponseEntity<GeneralResponse> getAllBusquedas() {
         return GeneralResponse.builder()
                 .message(ENTITY_REGISTRO_Registro+FOUND)
                 .status(HttpStatus.OK)
-                .data(registroBusquedaService.listarPorTipo(tipoObjeto))
+                .data(registroBusquedaService.getAll())
                 .build()
                 .getResponse();
     }
 
-    @GetMapping(GET_ONE+BY_TIPO_OBJETO)
-    public ResponseEntity<GeneralResponse> getOneBusqueda(@PathVariable TipoObjeto tipoObjeto) {
+    @GetMapping(GET_ONE+BY_ID_REGISTRO)
+    public ResponseEntity<GeneralResponse> getOneBusqueda(@PathVariable UUID idRegistro) {
         return GeneralResponse.builder()
                 .message(ENTITY_REGISTRO_Registro+FOUND)
                 .status(HttpStatus.OK)
-                .data(registroBusquedaService.obtenerUltimoResultado(tipoObjeto))
+                .data(registroBusquedaService.getOne(idRegistro))
                 .build()
                 .getResponse();
     }

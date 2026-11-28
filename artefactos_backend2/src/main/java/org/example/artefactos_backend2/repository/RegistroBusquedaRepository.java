@@ -12,7 +12,4 @@ import java.util.UUID;
 
 @Repository
 public interface RegistroBusquedaRepository extends JpaRepository<RegistroBusqueda, UUID> {
-    List<RegistroBusqueda> findByTipoObjeto(TipoObjeto tipoObjeto);
-
-    RegistroBusqueda findTopByFechaHoraOrderByFechaHoraDesc(TipoObjeto tipoObjeto);
 }

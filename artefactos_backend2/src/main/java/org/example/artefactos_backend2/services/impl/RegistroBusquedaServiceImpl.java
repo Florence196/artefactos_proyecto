@@ -31,11 +31,9 @@ public class RegistroBusquedaServiceImpl implements RegistroBusquedaService {
                 .orElseThrow(() -> new RegistroNotFoundException(ENTITY_REGISTRO_Registro+NOT_FOUND));
 
         LocalDateTime fecha = LocalDateTime.now();
-        registroBusqueda.setFechaHora(fecha);
 
-        if(request.getFound()){
-            registroBusqueda.setEncontrado(request.getFound());
-        }
+        registroBusqueda.setFechaHora(fecha);
+        registroBusqueda.setEncontrado(request.getFound());
 
         registroBusquedaRepository.save(registroBusqueda);
     }
@@ -51,18 +49,8 @@ public class RegistroBusquedaServiceImpl implements RegistroBusquedaService {
     }
 
     @Override
-    public RegistroBusquedaResponse obtenerUltimoResultado(TipoObjeto tipoObjeto) {
-        RegistroBusqueda ultimo = registroBusquedaRepository.findTopByFechaHoraOrderByFechaHoraDesc(tipoObjeto);
-
-        if(ultimo == null)
-            throw new RegistroNotFoundException(ENTITY_REGISTRO_Registro+NOT_FOUND);
-
-        return RegistroBusquedaMapper.toDto(ultimo);
-    }
-
-    @Override
-    public List<RegistroBusquedaResponse> listarPorTipo(TipoObjeto tipoObjeto) {
-        List<RegistroBusquedaResponse> registro = registroBusquedaRepository.findByTipoObjeto(tipoObjeto).stream()
+    public List<RegistroBusquedaResponse> getAll() {
+        List<RegistroBusquedaResponse> registro = registroBusquedaRepository.findAll().stream()
                 .map(reg -> RegistroBusquedaMapper.toDto(reg))
                 .toList();
 
@@ -73,7 +61,7 @@ public class RegistroBusquedaServiceImpl implements RegistroBusquedaService {
     }
 
     @Override
-    public RegistroBusquedaResponse buscarPorId(UUID id) {
+    public RegistroBusquedaResponse getOne(UUID id) {
         RegistroBusqueda entidad = registroBusquedaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Registro no encontrado " + id));
 
