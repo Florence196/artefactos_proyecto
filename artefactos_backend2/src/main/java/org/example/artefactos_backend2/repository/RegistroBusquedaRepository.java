@@ -7,11 +7,12 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
 public interface RegistroBusquedaRepository extends JpaRepository<RegistroBusqueda, UUID> {
     List<RegistroBusqueda> findByTipoObjeto(TipoObjeto tipoObjeto);
 
-    RegistroBusqueda findTopByFechaHora(LocalDateTime fechaHora);
+    RegistroBusqueda findTopByFechaHoraOrderByFechaHoraDesc(TipoObjeto tipoObjeto);
 }
