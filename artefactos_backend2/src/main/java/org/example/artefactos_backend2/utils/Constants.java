@@ -11,9 +11,10 @@ public class Constants {
 
     //Endpoints for RegistroBusqueda
     public static final String REGISTRO_BUSQUEDA = "/registroBusqueda";
-    public static final String UPDATE_ENCONTRADO =  "/updateFound";
     public static final String BY_ID_REGISTRO = "/{idRegistro}";
-    public static final String BY_TIPO_OBJETO = "/{tipoObjeto}";
+
+    //Endpoint para tipoObjeto
+    public static final String TIPO_OBJETO = "/tipoObjeto";
 
     //Entities
     public static final String ENTITY_REGISTRO_Registro =  "Registro";
