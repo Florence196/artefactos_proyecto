@@ -69,6 +69,15 @@ public class RegistroBusquedaServiceImpl implements RegistroBusquedaService {
     }
 
     @Override
+    public RegistroBusquedaResponse getLastOne() {
+        List<RegistroBusquedaResponse> list = this.getAll().stream()
+                .filter(item -> item.getDateTime() == null)
+                .toList();
+
+        return list.get(list.size()-1);
+    }
+
+    @Override
     @Transactional
     public void borrarRegistro(UUID id) {
         registroBusquedaRepository.findById(id)

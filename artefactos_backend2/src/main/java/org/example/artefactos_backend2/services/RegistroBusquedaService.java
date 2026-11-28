@@ -12,5 +12,6 @@ public interface RegistroBusquedaService {
     void crearRegistro(CreateRegistroBusquedaRequest request);
     List<RegistroBusquedaResponse> getAll();
     RegistroBusquedaResponse getOne(UUID id);
+    RegistroBusquedaResponse getLastOne();
     void borrarRegistro(UUID id);
 }

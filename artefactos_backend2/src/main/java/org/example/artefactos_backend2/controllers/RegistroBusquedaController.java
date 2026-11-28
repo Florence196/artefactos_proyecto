@@ -52,6 +52,16 @@ public class RegistroBusquedaController {
                 .getResponse();
     }
 
+    @GetMapping(GET_ONE)
+    public ResponseEntity<GeneralResponse> getLastOneBusqueda() {
+        return GeneralResponse.builder()
+                .message(ENTITY_REGISTRO_Registro+FOUND)
+                .status(HttpStatus.OK)
+                .data(registroBusquedaService.getLastOne())
+                .build()
+                .getResponse();
+    }
+
     @PutMapping(UPDATE)
     public ResponseEntity<GeneralResponse> updateReview(@Valid @RequestBody UpdateRegistroBusquedaRequest updateReviewRequest) {
         registroBusquedaService.guardarResultado(updateReviewRequest);
